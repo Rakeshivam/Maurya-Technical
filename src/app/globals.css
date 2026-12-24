@@ -27,23 +27,85 @@ body {
   }
 }
 
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-word-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
 @keyframes gentle-float {
   0%,
   100% {
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -7px, 0);
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes hero-showcase-sway {
+  0%,
+  100% {
+    transform: perspective(1200px) rotateY(-5deg) rotateX(1.5deg) translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: perspective(1200px) rotateY(-1deg) rotateX(3.5deg) translate3d(0, -10px, 0);
   }
 }
 
 @keyframes ken-burns-slow {
   0%,
   100% {
-    transform: scale(1.01) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.07) translate3d(-16px, -6px, 0);
+    transform: scale(1.11) translate3d(-22px, -8px, 0);
+  }
+}
+
+@keyframes play-radar {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes card-sheen-sweep {
+  0%,
+  72% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  82% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
   }
 }
 
@@ -55,16 +117,76 @@ body {
   animation-play-state: paused;
 }
 
+.animate-hero-enter {
+  animation: hero-enter 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-word {
+  animation: hero-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-float-slow {
-  animation: gentle-float 5.2s ease-in-out infinite;
+  animation: gentle-float 4.6s ease-in-out infinite;
 }
 
 .animate-float-delayed {
-  animation: gentle-float 5.8s ease-in-out 1.2s infinite;
+  animation: gentle-float 5.2s ease-in-out 1.1s infinite;
+}
+
+/* Keep cards flat and upright on mobile & tablet; enable 3D perspective strictly on desktop */
+.animate-hero-showcase {
+  animation: none;
+  transform: none;
+}
+
+.tilt-card-surface {
+  transform: none;
+  will-change: auto;
+}
+
+.reel-coverflow-card {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .animate-hero-showcase {
+    animation: hero-showcase-sway 6.4s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  .animate-hero-showcase:hover {
+    animation-play-state: paused;
+  }
+
+  .tilt-card-surface {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transform: perspective(var(--tilt-perspective, 1100px))
+      rotateX(var(--tilt-rx, 0deg))
+      rotateY(var(--tilt-ry, 0deg))
+      scale3d(var(--tilt-scale, 1), var(--tilt-scale, 1), var(--tilt-scale, 1));
+    transition: var(
+      --tilt-transition,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1)
+    );
+  }
+
+  .reel-coverflow-card {
+    transform: rotateY(var(--reel-ry, 0deg)) scale(var(--reel-scale, 1));
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .animate-ken-burns {
-  animation: ken-burns-slow 16s ease-in-out infinite;
+  animation: ken-burns-slow 12s ease-in-out infinite;
+}
+
+.animate-play-radar {
+  animation: play-radar 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-card-sheen {
+  animation: card-sheen-sweep 7.5s ease-in-out infinite;
 }
 
 .card-elevation {
@@ -80,10 +202,7 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee,
-  .animate-float-slow,
-  .animate-float-delayed,
   .animate-ken-burns {
-    animation: none;
+    animation-duration: 28s;
   }
 }

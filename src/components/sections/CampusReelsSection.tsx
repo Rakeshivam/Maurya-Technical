@@ -68,12 +68,14 @@ export function CampusReelsSection({ onOpenTour }: CampusReelsSectionProps) {
                     else setActiveIndex(idx);
                   }
                 }}
-                style={{
-                  transform: `rotateY(${rotateY}deg) scale(${isActive ? 1.03 : 0.96})`,
-                  transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
-                }}
+                style={
+                  {
+                    ["--reel-ry" as string]: `${rotateY}deg`,
+                    ["--reel-scale" as string]: isActive ? "1.03" : "0.96",
+                  } as React.CSSProperties
+                }
                 className={clsx(
-                  "group relative cursor-pointer overflow-hidden rounded-[22px] bg-slate-900 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-red-600",
+                  "reel-coverflow-card group relative cursor-pointer overflow-hidden rounded-[22px] bg-slate-900 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-red-600",
                   isActive
                     ? "h-[360px] border-[2.5px] border-red-600 crimson-glow lg:z-20 lg:h-[388px]"
                     : "h-[300px] border border-slate-300 card-elevation lg:z-10 lg:h-[330px]"
